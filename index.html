@@ -150,7 +150,7 @@ pre.code{background:#050b0e;border:1px solid var(--ln2);padding:10px;font-size:1
 (function(){
 'use strict';
 /* ================= CONFIG ================= */
-var APP_VERSION='1.0.1', SCHEMA=1, KEY='compoundos.state', BRIDGE_KEY='compoundos.bridge.inbox', BC_NAME='compoundos-bridge';
+var APP_VERSION='1.0.2', SCHEMA=1, KEY='compoundos.state', BRIDGE_KEY='compoundos.bridge.inbox', BC_NAME='compoundos-bridge';
 
 /* ================= SAFE STORAGE（沙箱/隐私模式降级为内存） ================= */
 var Store=(function(){var ok=false,mem={};try{var t='__co_t';window.localStorage.setItem(t,'1');window.localStorage.removeItem(t);ok=true;}catch(e){ok=false;}
@@ -512,7 +512,7 @@ function fApi(){var base=location.origin+location.pathname;openSheet('⌘ 交易
 '<div class="ph"><h3>方式1 同源收件箱（推荐）</h3></div><div class="dim" style="font-size:11px">两个PWA都部署在 <b>你的用户名.github.io</b> 下即为同源，可共享 localStorage。</div><pre class="code">const payload={type:"COMPOUND_OS_IMPORT",source:"trade-journal",trades:[...]};\nconst k="'+BRIDGE_KEY+'";\nconst q=JSON.parse(localStorage.getItem(k)||"[]");\nq.push(payload);localStorage.setItem(k,JSON.stringify(q));\ntry{new BroadcastChannel("'+BC_NAME+'").postMessage({type:"PING"});}catch(e){}</pre>'+
 '<div class="ph"><h3>方式2 URL 跳转</h3></div><pre class="code">const b64=btoa(unescape(encodeURIComponent(JSON.stringify(payload))));\nlocation.href="'+esc(base)+'#import="+b64;</pre>'+
 '<div class="ph"><h3>方式3 postMessage</h3></div><div class="dim" style="font-size:11px">跨域需在⚙设置中添加白名单 Origin。</div><pre class="code">win.postMessage(payload,"'+esc(location.origin)+'");</pre>'+
-'<div class="ph"><h3>方式4 JS API（同页/插件）</h3></div><pre class="code">CompoundOS.importTrades([...],"source");\nCompoundOS.getState();\nCompoundOS.registerModule({id:"x",title:"新模块",render:api=>"&lt;div&gt;...&lt;/div&gt;"});</pre>');}
+'<div class="ph"><h3>方式4 JS API（同页/插件）</h3></div><pre class="code">CompoundOS.importTrades([...],"source");\nCompoundOS.getState();\nCompoundOS.registerModule({id:"x",title:"新模块",render:api=>"&lt;div&gt;...&lt;/div&gt;"});</pre>';}
 function fSettings(){openSheet('⚙ 系统设置','<label class="f">代号 CALLSIGN<input id="sName" value="'+esc(S.profile.name)+'"></label>'+
 '<div class="grid2"><label class="f">身高(cm)<input id="sH" type="number" inputmode="decimal" value="'+esc(S.profile.height||'')+'"></label><label class="f">目标体重(kg)<input id="sGW" type="number" inputmode="decimal" step="0.1" value="'+esc(S.profile.goalWeight||'')+'"></label></div>'+
 '<div class="grid2"><label class="f">完成增益 %/次<input id="sG" type="number" step="0.1" inputmode="decimal" value="'+S.settings.gain+'"></label><label class="f">失守衰减 %/次<input id="sL" type="number" step="0.1" inputmode="decimal" value="'+S.settings.loss+'"></label></div>'+
