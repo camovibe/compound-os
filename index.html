@@ -652,7 +652,7 @@ function vPULSE(){
 
   return ''+
   '<div class="panel"><div class="ph"><h3>计量日 PULSE DAY</h3><small>'+(isT?'TODAY':'回填模式')+'</small></div>'+
-  '<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><button class="btn c" data-act="day-prev">‹</button><div style="text-align:center"><div style="font-size:18px;font-weight:700">'+d+'</div><div class="dim" style="font-size:11px">'+WEEK[dow(d)]+'</div></div><button class="btn c" data-act="day-next" '+(isT?'disabled':'')+'>›</button></div>'+
+  '<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><button class="btn c" data-act="day-prev">‹</button><div style="text-align:center"><div style="font-size:18px;font-weight:700">'+d+'</div><div class="dim" style="font-size:11px">'+WEEK[dow(d)]+' · 点击数字可直接手输</div></div><button class="btn c" data-act="day-next" '+(isT?'disabled':'')+'>›</button></div>'+
   (!isT?'<button class="btn a block" data-act="day-today" style="margin-top:8px">返回今天</button>':'')+'</div>'+
 
   '<div class="panel"><div class="ph"><h3>正负趋势雷达 TREND RADAR</h3><small><span class="'+(PDAYS===14?'cy':'dim')+'" data-act="p-days" data-v="14" style="cursor:pointer">14天</span> / <span class="'+(PDAYS===30?'cy':'dim')+'" data-act="p-days" data-v="30" style="cursor:pointer">30天</span></small></div>'+
